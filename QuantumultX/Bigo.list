@@ -1,5 +1,5 @@
 # NAME: Bigo
-# DESC: Bigo Live 分流规则（Quantumult X 原生格式）
+# DESC: Bigo Live 分流规则（含核心 ASN 与 IP 段，适配 FINAL 直连）
 
 # > Bigo Live 核心与业务域名
 host-suffix, bigo.sg, Bigo
@@ -14,21 +14,34 @@ host-suffix, bigoapp.com, Bigo
 host-suffix, sgbigo.com, Bigo
 host-suffix, bigotv.net, Bigo
 
-# > Bigo CDN、推流、支付与云服务
+# > CDN、推流、广告、云服务与欢聚/Netstar 关联域名
 host-suffix, bigocdn.com, Bigo
 host-suffix, bigovideo.tv, Bigo
 host-suffix, bigopay.tv, Bigo
 host-suffix, bigocloud.com, Bigo
 host-suffix, bigohome.com, Bigo
-
-# > 关键词兜底（避免单用 bigo 误伤无关域名）
+host-suffix, bigoads.com, Bigo
+host-suffix, bigoml.cc, Bigo
+host-suffix, netstartech.sg, Bigo
+host-suffix, joyy.sg, Bigo
+host-suffix, joyy.com, Bigo
+host-suffix, like-video.com, Bigo
+host-suffix, likee.video, Bigo
+host-suffix, like.video, Bigo
 host-keyword, bigolive, Bigo
 host-keyword, bigocdn, Bigo
 
-# > 可选：Bigo 旗下关联产品（如需要一并分流，去掉行首 # 即可）
-# host-suffix, likee.video, Bigo
-# host-suffix, like.video, Bigo
-# host-suffix, likee.com, Bigo
-# host-suffix, helloyo.sg, Bigo
-# host-suffix, cubetv.sg, Bigo
-# host-suffix, imo.im, Bigo
+# > BIGO / NETSTAR (SG) 自有核心 ASN（接管直连纯 IP 与长连接）
+ip-asn, 10122, Bigo
+ip-asn, 153259, Bigo
+ip-asn, 212879, Bigo
+
+# > BIGO 核心 IPv4 / IPv6 网段兜底（防止本地 ASN 库未覆盖）
+ip-cidr, 45.124.252.0/24, Bigo
+ip-cidr, 45.249.44.0/22, Bigo
+ip-cidr, 78.138.49.0/24, Bigo
+ip-cidr, 103.139.72.0/23, Bigo
+ip-cidr, 103.166.232.0/23, Bigo
+ip-cidr, 103.208.252.0/24, Bigo
+ip-cidr, 164.90.64.0/18, Bigo
+ip6-cidr, 2404:efc0::/32, Bigo
