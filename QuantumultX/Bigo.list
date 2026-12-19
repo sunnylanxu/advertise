@@ -1,0 +1,34 @@
+# NAME: Bigo
+# DESC: Bigo Live 分流规则（Quantumult X 原生格式）
+
+# > Bigo Live 核心与业务域名
+host-suffix, bigo.sg, Bigo
+host-suffix, bigo.tv, Bigo
+host-suffix, bigo.live, Bigo
+host-suffix, bigo.cn, Bigo
+host-suffix, bigo.me, Bigo
+host-suffix, bigolive.tv, Bigo
+host-suffix, bigolive.com, Bigo
+host-suffix, bigoliveapp.com, Bigo
+host-suffix, bigoapp.com, Bigo
+host-suffix, sgbigo.com, Bigo
+host-suffix, bigotv.net, Bigo
+
+# > Bigo CDN、推流、支付与云服务
+host-suffix, bigocdn.com, Bigo
+host-suffix, bigovideo.tv, Bigo
+host-suffix, bigopay.tv, Bigo
+host-suffix, bigocloud.com, Bigo
+host-suffix, bigohome.com, Bigo
+
+# > 关键词兜底（避免单用 bigo 误伤无关域名）
+host-keyword, bigolive, Bigo
+host-keyword, bigocdn, Bigo
+
+# > 可选：Bigo 旗下关联产品（如需要一并分流，去掉行首 # 即可）
+# host-suffix, likee.video, Bigo
+# host-suffix, like.video, Bigo
+# host-suffix, likee.com, Bigo
+# host-suffix, helloyo.sg, Bigo
+# host-suffix, cubetv.sg, Bigo
+# host-suffix, imo.im, Bigo
