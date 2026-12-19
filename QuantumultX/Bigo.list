@@ -31,6 +31,12 @@ host-suffix, like.video, Bigo
 host-keyword, bigolive, Bigo
 host-keyword, bigocdn, Bigo
 
+# > Bigo Live 隐藏 LBS 调度与马甲域名
+host-suffix, piojm.tech, Bigo
+host-suffix, hzmk.site, Bigo
+host-suffix, i9dhjx.ru, Bigo
+host-keyword, bglvlbs, Bigo
+
 # > BIGO / NETSTAR (SG) 自有核心 ASN（接管直连纯 IP 与长连接）
 ip-asn, 10122, Bigo
 ip-asn, 153259, Bigo
