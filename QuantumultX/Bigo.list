@@ -51,3 +51,8 @@ ip-cidr, 103.166.232.0/23, Bigo
 ip-cidr, 103.208.252.0/24, Bigo
 ip-cidr, 164.90.64.0/18, Bigo
 ip6-cidr, 2404:efc0::/32, Bigo
+
+# > BIGO / NETSTAR (AS10122) 补充核心网段（优先级高于 GEOIP）
+ip-cidr, 169.136.100.0/22, Bigo
+ip-cidr, 202.168.96.0/20, Bigo
+ip-cidr, 202.168.112.0/20, Bigo
