@@ -1,8 +1,8 @@
-// 12306 去广告（由 Loon 规则与 header.js 合并转换，适用于 Quantumult X）
+// 12306 去广告（适配 Quantumult X：script-response-body + script-request-header）
 (() => {
   const url = $request.url || "";
 
-  // 1. 响应阶段（script-response-body）：删除广告列表字段
+  // 1. 响应阶段（script-response-body）：删除开屏/广告列表字段
   if (typeof $response !== "undefined") {
     if (!$response.body) {
       $done({});
@@ -25,7 +25,7 @@
     return;
   }
 
-  // 2. 请求阶段（script-echo-response）：按 operation-type 拦截应用内推广
+  // 2. 请求阶段（script-request-header）：按 operation-type 精准中止推广请求
   if (/^https:\/\/mobile\.12306\.cn\/otsmobile\/app\/mgs\/mgw\.htm$/i.test(url)) {
     const headers = $request.headers || {};
     let headopt = "";
@@ -55,14 +55,10 @@
     ];
 
     if (list12306.includes(headopt)) {
-      $done({
-        status: "HTTP/1.1 200 OK",
-        headers: { "Content-Type": "application/json;charset=UTF-8" },
-        body: "{}"
-      });
+      $done(); // 圈X script-request-header 下不传参表示中止该请求
       return;
     }
   }
 
-  $done({});
+  $done({}); // 其余正常请求（订单、登录、查票等）原样放行
 })();
