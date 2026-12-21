@@ -1,14 +1,14 @@
-// 12306 去广告（适配 Quantumult X：script-response-body + script-request-header）
+// 12306 去广告（Quantumult X 专用：script-response-body + script-request-header）
 (() => {
-  const url = $request.url || "";
+  const url = ($request && $request.url) || "";
 
-  // 1. 响应阶段（script-response-body）：删除开屏/广告列表字段
-  if (typeof $response !== "undefined") {
+  // 1. 响应阶段（script-response-body）：净化开屏与页面底部横幅广告
+  if (typeof $response !== "undefined" && $response) {
     if (!$response.body) {
       $done({});
       return;
     }
-    if (/^https:\/\/ad\.12306\.cn\/ad\/ser\/getAdList$/i.test(url)) {
+    if (/^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList/i.test(url)) {
       try {
         const obj = JSON.parse($response.body);
         if (obj && typeof obj === "object") {
@@ -25,9 +25,9 @@
     return;
   }
 
-  // 2. 请求阶段（script-request-header）：按 operation-type 精准中止推广请求
-  if (/^https:\/\/mobile\.12306\.cn\/otsmobile\/app\/mgs\/mgw\.htm$/i.test(url)) {
-    const headers = $request.headers || {};
+  // 2. 请求阶段（script-request-header）：命中推广 operation-type 时本地直出拦截
+  if (/^https?:\/\/mobile\.12306\.cn\/otsmobile\/app\/mgs\/mgw\.htm/i.test(url)) {
+    const headers = ($request && $request.headers) || {};
     let headopt = "";
     for (const key of Object.keys(headers)) {
       if (key.toLowerCase() === "operation-type") {
@@ -50,15 +50,21 @@
       "com.cars.otsmobile.newHomePage.initData", // 热门资讯
       "com.cars.otsmobile.newHomePageBussData", // 商品信息流
       // "com.cars.otsmobile.newHomePageRefresh",
-      "com.cars.otsmobile.paySuccBuss.bussEntryShow" // 商业推广
+      "com.cars.otsmobile.paySuccBuss.bussEntryShow" // 商业推广（已支付页底部推广）
       // "com.cars.otsmobile.travelPage.initData", // 出行服务
     ];
 
     if (list12306.includes(headopt)) {
-      $done(); // 圈X script-request-header 下不传参表示中止该请求
+      // 圈X script-request-header 必须返回带 status 的响应对象才会本地截断
+      $done({
+        status: "HTTP/1.1 200 OK",
+        headers: { "Content-Type": "application/json;charset=UTF-8" },
+        body: "{}"
+      });
       return;
     }
   }
 
-  $done({}); // 其余正常请求（订单、登录、查票等）原样放行
+  // 订单查询、面容登录、查票等正常请求原样放行
+  $done({});
 })();
