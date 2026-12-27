@@ -1,0 +1,8 @@
+# NAME: Fast
+# DESC: Fast.com 测速分流规则（Quantumult X 原生格式）
+
+# > 网页与测速调度 API（含 api.fast.com）
+host-suffix, fast.com, Fast
+
+# > 实际测速流量服务器（含 *.oca.nflxvideo.net）
+host-suffix, nflxvideo.net, Fast
